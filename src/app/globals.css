@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0E0C0A;
+  --foreground: #F5F0E8;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-outfit), sans-serif;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply rounded-full bg-[#D4A853] text-[#0E0C0A] px-8 py-3.5 font-medium hover:bg-[#E8C87A] transition-colors duration-300;
+  }
+
+  .btn-ghost {
+    @apply rounded-full border border-[#D4A853] text-[#D4A853] px-8 py-3.5 font-medium hover:bg-[#D4A853]/10 transition-colors duration-300;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-32;
+  }
+
+  .container-custom {
+    @apply max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12;
+  }
+
+  .card-base {
+    @apply rounded-2xl border border-[#2E2A25] bg-[#1A1714];
+  }
+}
+
+/* Lenis smooth scroll recommended CSS */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
